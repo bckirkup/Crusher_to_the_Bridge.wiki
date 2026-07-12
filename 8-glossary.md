@@ -68,6 +68,39 @@ The following diagram bridges the conceptual "Natural Language" domain used by o
 
 **System Concept to Code Mapping**
 
+```mermaid
+graph TD
+    subgraph "Natural Language Space"
+        A["SOP / Protocol"]
+        B["Sick Call"]
+        C["Air Sampling"]
+        D["Vessel Layout"]
+    end
+
+    subgraph "Code Entity Space"
+        A1["StandingProtocol (dataclass)"]
+        B1["ClinicalRapidDiagnostic (class)"]
+        C1["ContinuousAirSniffer (class)"]
+        D1["SpatialLayout (schema)"]
+        
+        A2["protocol_engine.py"]
+        B2["observation_core.py"]
+        C2["observation_core.py"]
+        D2["sanity_checker.py"]
+    end
+
+    A --> A1
+    A1 --> A2
+    B --> B1
+    B1 --> B2
+    C --> C1
+    C1 --> C2
+    D --> D1
+    D1 --> D2
+```
+
+Sources: [crusher_labs/observation_core.py:12-16](https://github.com/bckirkup/Crusher_to_the_Bridge/blob/main/crusher_labs/observation_core.py#L12-L16); [crusher_labs/observation_core.py:170-173](https://github.com/bckirkup/Crusher_to_the_Bridge/blob/main/crusher_labs/observation_core.py#L170-L173); [tools/sanity_checker.py:1-25](https://github.com/bckirkup/Crusher_to_the_Bridge/blob/main/tools/sanity_checker.py#L1-L25)
+
 ## Data Contract Terms
 
   * **spatial_layout:** A JSON definition of the ship's physical zones (ID, volume, type). [`crusher_labs/config.yaml`](https://github.com/bckirkup/Crusher_to_the_Bridge/blob/main/crusher_labs/config.yaml); [`tools/sanity_checker.py`](https://github.com/bckirkup/Crusher_to_the_Bridge/blob/main/tools/sanity_checker.py)
@@ -76,6 +109,39 @@ The following diagram bridges the conceptual "Natural Language" domain used by o
   * **dose-response:** Mathematical models (`beta-Poisson` or `exponential`) that calculate infection probability. [`engines/transmission_core.py`](https://github.com/bckirkup/Crusher_to_the_Bridge/blob/main/engines/transmission_core.py); [`engines/infection_dynamics_bridge.py`](https://github.com/bckirkup/Crusher_to_the_Bridge/blob/main/engines/infection_dynamics_bridge.py)
 
 **Data Flow: Configuration to Orchestration**
+
+```mermaid
+graph LR
+    subgraph "Input Contracts"
+        P["pathogen_profiles.json"]
+        S["spatial_layout.json"]
+        C["config.yaml"]
+    end
+
+    subgraph "Validation"
+        SC["sanity_checker.py"]
+    end
+
+    subgraph "Runtime Objects"
+        TX["TransmissionCore"]
+        ENG["KorkinShipEngine"]
+        OBS["ObservationEngine"]
+    end
+
+    P --> SC
+    S --> SC
+    C --> SC
+
+    SC -- "Validates" --> TX
+    SC -- "Validates" --> ENG
+    SC -- "Validates" --> OBS
+
+    TX -- "Reads" --> P
+    ENG -- "Reads" --> S
+    OBS -- "Reads" --> C
+```
+
+Sources: [tools/sanity_checker.py:34-36](https://github.com/bckirkup/Crusher_to_the_Bridge/blob/main/tools/sanity_checker.py#L34-L36); [orchestrator_init.py:1-102](https://github.com/bckirkup/Crusher_to_the_Bridge/blob/main/orchestrator_init.py#L1-L102); [engines/transmission_core.py:159-187](https://github.com/bckirkup/Crusher_to_the_Bridge/blob/main/engines/transmission_core.py#L159-L187)
 
   * `crusher_labs/config.yaml:124-126`
   * `engines/infection_dynamics_bridge.py:38-53`
