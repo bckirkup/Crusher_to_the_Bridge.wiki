@@ -27,4 +27,4 @@ Access the full project knowledge base directly:
 
 - **Main Repository:** [bckirkup/Crusher_to_the_Bridge](https://github.com/bckirkup/Crusher_to_the_Bridge)
 - **Issue Tracker:** [GitHub Issues](https://github.com/bckirkup/Crusher_to_the_Bridge/issues)
-- **Primary Wiki:** [bckirkup/Crusher_to_the_Bridge \| DeepWiki ↗](https://deepwiki.com/bckirkup/Crusher_to_the_Bridge)s along with your pull requests before merging into `main`.
+- **Primary Wiki:** [bckirkup/Crusher_to_the_Bridge \| DeepWiki ↗](https://deepwiki.com/bckirkup/Crusher_to_the_Bridge)
